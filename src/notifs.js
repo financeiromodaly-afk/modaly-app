@@ -4,18 +4,21 @@ import { collection, getDocs, query, where, orderBy, limit, Timestamp } from 'fi
 import { db } from './firebase';
 import { toDate } from './util';
 
-Notifications.setNotificationHandler({
+import { Platform } from 'react-native';
+const WEB = Platform.OS === 'web';
+if (!WEB) Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: true, shouldSetBadge: false }),
 });
 
 export async function prepararNotificacoes() {
+  if (WEB) { try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {} return; }
   await Notifications.setNotificationChannelAsync('avisos', {
     name: 'Tarefas e mensagens', importance: Notifications.AndroidImportance.MAX, vibrationPattern: [0, 300, 200, 300], lightColor: '#c4952b',
   }).catch(() => {});
   const p = await Notifications.getPermissionsAsync();
   if (p.status !== 'granted') await Notifications.requestPermissionsAsync().catch(() => {});
 }
-export const avisar = (title, body) =>
+export const avisar = (title, body) => WEB ? (() => { try { if (window.Notification && Notification.permission === 'granted') new Notification(title, { body }); } catch (e) {} })() :
   Notifications.scheduleNotificationAsync({ content: { title, body, sound: true }, trigger: { channelId: 'avisos', seconds: 1 } }).catch(() =>
     Notifications.scheduleNotificationAsync({ content: { title, body }, trigger: null }).catch(() => {}));
 

@@ -69,6 +69,17 @@
           "photosPermission": "Para anexar fotos de recibos e documentos."
         }
       ]
-    ]
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "name": "Modaly Gestão",
+      "shortName": "Modaly",
+      "themeColor": "#0a0a0b",
+      "backgroundColor": "#0a0a0b",
+      "output": "single"
+    },
+    "experiments": {
+      "baseUrl": "/modaly-app"
+    }
   }
 }

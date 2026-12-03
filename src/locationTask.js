@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import * as TaskManager from 'expo-task-manager';
 import * as Location from 'expo-location';
 import { addDoc, collection, doc, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -6,7 +7,7 @@ import { checarNovidades } from './notifs';
 
 export const TAREFA_GPS = 'modaly-gps-jornada';
 
-TaskManager.defineTask(TAREFA_GPS, async ({ data, error }) => {
+if (Platform.OS !== 'web') TaskManager.defineTask(TAREFA_GPS, async ({ data, error }) => {
   if (error || !data?.locations?.length) return;
   const u = await esperarUsuario();
   if (!u) return;

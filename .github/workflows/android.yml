@@ -2,6 +2,7 @@ name: Gerar APK Android
 on:
   push:
     branches: [main]
+    paths-ignore: ['.github/workflows/web.yml', 'src/Mapa.web.js', 'src/webAlert.js', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write

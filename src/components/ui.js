@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, TextInput, StyleSheet, ScrollView, ActivityIndicator, Image, Modal } from 'react-native';
+import { View, Text, TouchableOpacity, TextInput, StyleSheet, ScrollView, ActivityIndicator, Image, Modal, Platform } from 'react-native';
+// No computador o conteúdo fica centralizado, com largura confortável de ler.
+const LARG = Platform.OS === 'web' ? { width: '100%', maxWidth: 980, alignSelf: 'center' } : null;
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { C } from '../theme';
 import { lerMidia } from '../util';
@@ -7,8 +9,8 @@ import { lerMidia } from '../util';
 export const Tela = ({ children, scroll = true, style }) => (
   <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top']}>
     {scroll ? (
-      <ScrollView contentContainerStyle={[{ padding: 16, paddingBottom: 60 }, style]} keyboardShouldPersistTaps="handled">{children}</ScrollView>
-    ) : (<View style={[{ flex: 1, padding: 16 }, style]}>{children}</View>)}
+      <ScrollView contentContainerStyle={[{ padding: 16, paddingBottom: 60 }, LARG, style]} keyboardShouldPersistTaps="handled">{children}</ScrollView>
+    ) : (<View style={[{ flex: 1, padding: 16 }, LARG, style]}>{children}</View>)}
   </SafeAreaView>
 );
 export const Titulo = ({ children, sub }) => (
