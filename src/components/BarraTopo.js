@@ -10,10 +10,9 @@ export default function BarraTopo({ state, descriptors, navigation }) {
   return (
     <View style={{ backgroundColor: '#111113', borderBottomWidth: 2, borderBottomColor: C.gold, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', height: 64 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 26 }}>
-        <Image source={require('../../assets/icon.png')} style={{ width: 38, height: 38, borderRadius: 8 }} />
-        <View style={{ marginLeft: 10 }}>
-          <Text style={{ color: C.gold, fontSize: 19, fontWeight: '800', letterSpacing: 5 }}>MODALY</Text>
-          <Text style={{ color: C.dim, fontSize: 9.5, letterSpacing: 2 }}>GESTÃO DE FROTA E PONTO</Text>
+        <View>
+          <Image source={require('../../assets/logo.png')} style={{ width: 150, height: 18 }} resizeMode="contain" />
+          <Text style={{ color: C.dim, fontSize: 9, letterSpacing: 2, marginTop: 4 }}>GESTÃO DE FROTA E PONTO</Text>
         </View>
       </View>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ alignItems: 'center' }} style={{ flex: 1 }}>

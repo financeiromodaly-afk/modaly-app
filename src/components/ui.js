@@ -14,12 +14,14 @@ export const Tela = ({ children, scroll = true, style }) => (
   </SafeAreaView>
 );
 export const Titulo = ({ children, sub }) => (
-  <View style={{ marginBottom: 16, flexDirection: 'row', alignItems: 'center' }}>
-    {Platform.OS !== 'web' && <Image source={require('../../assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 8, marginRight: 10 }} />}
-    <View style={{ flex: 1, borderLeftWidth: 3, borderLeftColor: C.gold, paddingLeft: 10 }}>
+  <View style={{ marginBottom: 16 }}>
+    {Platform.OS !== 'web' && <Image source={require('../../assets/logo.png')} style={{ width: 120, height: 15, marginBottom: 10 }} resizeMode="contain" />}
+  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1, borderLeftWidth: 3, borderLeftColor: C.gold, paddingLeft: 10 }}>
       <Text style={s.h1}>{children}</Text>
       {sub ? <Text style={[s.dim, { fontSize: 13 }]}>{sub}</Text> : null}
     </View>
+  </View>
   </View>
 );
 export const Card = ({ children, style, onPress }) => {

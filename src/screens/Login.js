@@ -30,9 +30,8 @@ export default function Login() {
     <Tela style={{ paddingTop: 50 }}>
       <KeyboardAvoidingView behavior="padding">
         <View style={{ alignItems: 'center', marginBottom: 28 }}>
-          <Image source={require('../../assets/icon.png')} style={{ width: 120, height: 120, borderRadius: 26 }} />
-          <Txt b size={26} style={{ marginTop: 14, color: C.gold, letterSpacing: 6 }}>MODALY</Txt>
-          <Txt dim>Ponto, trajeto e tarefas</Txt>
+          <Image source={require('../../assets/logo.png')} style={{ width: 280, height: 34 }} resizeMode="contain" />
+          <Txt dim style={{ marginTop: 12, letterSpacing: 2, fontSize: 12 }}>PONTO · TRAJETO · TAREFAS</Txt>
         </View>
         <Campo label="E-mail" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" placeholder="seu@email.com" />
         <Campo label={novo ? 'Crie uma senha (mínimo 6 caracteres)' : 'Senha'} value={senha} onChangeText={setSenha} secureTextEntry placeholder="••••••" />
