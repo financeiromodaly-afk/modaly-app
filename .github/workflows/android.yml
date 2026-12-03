@@ -1,0 +1,40 @@
+name: Gerar APK Android
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: npm ci
+      - name: Gerar projeto Android
+        run: npx expo prebuild -p android --no-install
+      - name: Compilar
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Assinar
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          echo "$KEYSTORE_B64" | base64 -d > modaly.jks
+          $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release.apk aligned.apk
+          $BT/apksigner sign --ks modaly.jks --ks-key-alias modaly --ks-pass env:KEYSTORE_PASS --out modaly.apk aligned.apk
+          $BT/apksigner verify modaly.apk
+      - name: Publicar para download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: Modaly ${{ github.run_number }}
+          body: "Baixe o arquivo **modaly.apk** abaixo e instale no celular Android."
+          files: modaly.apk
+          make_latest: true

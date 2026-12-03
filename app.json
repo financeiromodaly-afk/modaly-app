@@ -1,24 +1,74 @@
 {
   "expo": {
-    "name": "modaly-app",
-    "slug": "modaly-app",
-    "version": "1.0.0",
+    "name": "Modaly",
+    "slug": "modaly-ponto",
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0a0a0b",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0a0a0b"
     },
     "android": {
+      "package": "com.modaly.ponto",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0a0a0b"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "CAMERA",
+        "POST_NOTIFICATIONS",
+        "VIBRATE",
+        "RECORD_AUDIO"
+      ],
+      "versionCode": 2
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      "expo-build-properties",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O Modaly usa a câmera para a selfie do ponto e a foto do recibo de abastecimento.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O Modaly registra o local de cada batida de ponto.",
+          "locationAlwaysAndWhenInUsePermission": "O Modaly registra o trajeto somente durante a jornada de trabalho, entre a entrada e a saída.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#c4952b"
+        }
+      ],
+      "expo-task-manager",
+      "expo-sharing",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "O Modaly grava áudio somente quando você aperta o botão SOS."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Para anexar fotos de recibos e documentos."
+        }
+      ]
+    ]
   }
 }
