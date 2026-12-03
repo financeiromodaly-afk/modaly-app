@@ -86,7 +86,13 @@ function Raiz() {
   );
 }
 
-if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'Modaly — Gestão';
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  document.title = 'Modaly — Gestão';
+  // Impede o tradutor automático do Chrome de trocar palavras (ex.: "motorista" virava "médico").
+  document.documentElement.lang = 'pt-BR';
+  document.documentElement.setAttribute('translate', 'no');
+  document.documentElement.classList.add('notranslate');
+}
 
 export default function App() {
   return (
