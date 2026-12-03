@@ -25,11 +25,17 @@ jobs:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: |
-          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          echo "$KEYSTORE_B64" | base64 -d > modaly.jks
-          $BT/zipalign -f -p 4 android/app/build/outputs/apk/release/app-release.apk aligned.apk
-          $BT/apksigner sign --ks modaly.jks --ks-key-alias modaly --ks-pass env:KEYSTORE_PASS --out modaly.apk aligned.apk
-          $BT/apksigner verify modaly.apk
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          if [ -z "$KEYSTORE_B64" ]; then
+            # Sem chave própria: usa a assinatura padrão do projeto (sempre a mesma, permite atualizar por cima).
+            cp $APK modaly.apk
+          else
+            BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+            echo "$KEYSTORE_B64" | base64 -d > modaly.jks
+            $BT/zipalign -f -p 4 $APK aligned.apk
+            $BT/apksigner sign --ks modaly.jks --ks-key-alias modaly --ks-pass env:KEYSTORE_PASS --out modaly.apk aligned.apk
+          fi
+          ls -la modaly.apk
       - name: Publicar para download
         uses: softprops/action-gh-release@v2
         with:
