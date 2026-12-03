@@ -83,6 +83,9 @@ function Raiz() {
   );
 }
 
+import { Platform } from 'react-native';
+if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'Modaly — Gestão';
+
 export default function App() {
   return (
     <SafeAreaProvider>
