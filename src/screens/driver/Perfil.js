@@ -12,7 +12,7 @@ import { C } from '../../theme';
 
 export const CAMPOS = [
   ['Dados pessoais', [['nome', 'Nome completo'], ['cpf', 'CPF', 'number-pad'], ['rg', 'RG'], ['nascimento', 'Data de nascimento'], ['tel', 'Celular', 'phone-pad'], ['endereco', 'Endereço completo'], ['contatoEmergencia', 'Contato de emergência (nome e telefone)']]],
-  ['Contrato', [['matricula', 'Matrícula'], ['admissao', 'Data de admissão'], ['cargo', 'Cargo / função'], ['pis', 'PIS'], ['ctps', 'CTPS']]],
+  ['Contrato', [['matricula', 'Matrícula'], ['horaEntrada', 'Horário de entrada (HH:MM)'], ['admissao', 'Data de admissão'], ['cargo', 'Cargo / função'], ['pis', 'PIS'], ['ctps', 'CTPS']]],
   ['CNH', [['cnh', 'Número da CNH', 'number-pad'], ['cnhCategoria', 'Categoria (C, D, E...)'], ['cnhVenc', 'Validade da CNH (DD/MM/AAAA)'], ['toxicoVenc', 'Validade do exame toxicológico'], ['moppVenc', 'Validade do curso MOPP (se tiver)']]],
   ['Veículo', [['placa', 'Placa'], ['veiculoModelo', 'Modelo'], ['crlvVenc', 'Vencimento do CRLV']]],
 ];

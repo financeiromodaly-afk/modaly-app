@@ -14,9 +14,12 @@ export const Tela = ({ children, scroll = true, style }) => (
   </SafeAreaView>
 );
 export const Titulo = ({ children, sub }) => (
-  <View style={{ marginBottom: 14 }}>
-    <Text style={s.h1}>{children}</Text>
-    {sub ? <Text style={s.dim}>{sub}</Text> : null}
+  <View style={{ marginBottom: 16, flexDirection: 'row', alignItems: 'center' }}>
+    {Platform.OS !== 'web' && <Image source={require('../../assets/icon.png')} style={{ width: 34, height: 34, borderRadius: 8, marginRight: 10 }} />}
+    <View style={{ flex: 1, borderLeftWidth: 3, borderLeftColor: C.gold, paddingLeft: 10 }}>
+      <Text style={s.h1}>{children}</Text>
+      {sub ? <Text style={[s.dim, { fontSize: 13 }]}>{sub}</Text> : null}
+    </View>
   </View>
 );
 export const Card = ({ children, style, onPress }) => {
@@ -32,7 +35,7 @@ export const Botao = ({ title, onPress, tipo = 'gold', disabled, loading, style,
     <TouchableOpacity disabled={disabled || loading} onPress={onPress}
       style={[s.btn, { backgroundColor: bg, opacity: disabled ? 0.45 : 1, paddingVertical: small ? 8 : 14 }, style]}>
       {loading ? <ActivityIndicator color={tipo === 'gold' ? '#000' : '#fff'} /> :
-        <Text style={{ color: tipo === 'gold' ? '#111' : '#fff', fontWeight: '700', fontSize: small ? 13 : 16 }}>{title}</Text>}
+        <Text style={{ color: tipo === 'gold' ? '#111' : '#fff', fontWeight: '700', fontSize: small ? 12.5 : 14.5, letterSpacing: 0.6, textTransform: 'uppercase' }}>{title}</Text>}
     </TouchableOpacity>
   );
 };
@@ -87,10 +90,10 @@ export function Foto({ id, size = 64, style }) {
 }
 
 export const s = StyleSheet.create({
-  h1: { color: C.txt, fontSize: 24, fontWeight: '800' },
+  h1: { color: C.txt, fontSize: 22, fontWeight: '700', letterSpacing: 0.3 },
   dim: { color: C.dim },
-  card: { backgroundColor: C.card, borderRadius: 14, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.line },
-  btn: { borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, marginVertical: 4 },
+  card: { backgroundColor: C.card, borderRadius: 12, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: C.line },
+  btn: { borderRadius: 10, borderWidth: 1, borderColor: '#ffffff14', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, marginVertical: 4 },
   input: { backgroundColor: C.card2, color: C.txt, borderRadius: 10, padding: 12, fontSize: 15, borderWidth: 1, borderColor: C.line },
   chip: { borderWidth: 1, borderColor: C.line, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 7 },
   row: { flexDirection: 'row', alignItems: 'center' },

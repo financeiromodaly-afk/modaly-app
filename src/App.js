@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, ActivityIndicator, Text } from 'react-native';
+import { View, ActivityIndicator, Text, Platform } from 'react-native';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -25,12 +25,14 @@ import GDespesas from './screens/gestor/Despesas';
 import Conversas from './screens/gestor/Conversas';
 import Frota from './screens/gestor/Frota';
 import Mapa from './screens/gestor/Mapa';
+import Painel from './screens/gestor/Painel';
+import BarraTopo from './components/BarraTopo';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 const tema = { ...DarkTheme, colors: { ...DarkTheme.colors, background: C.bg, card: C.card, primary: C.gold, text: C.txt, border: C.line } };
 const ic = (e) => ({ color, focused }) => <Text style={{ fontSize: focused ? 22 : 19, opacity: focused ? 1 : 0.7 }}>{e}</Text>;
-const tabOpts = { headerShown: false, tabBarActiveTintColor: C.gold, tabBarInactiveTintColor: C.dim, tabBarStyle: { backgroundColor: C.card, borderTopColor: C.line, height: 62, paddingBottom: 8 } };
+const tabOpts = { headerShown: false, tabBarActiveTintColor: C.gold, tabBarInactiveTintColor: C.dim, tabBarStyle: { backgroundColor: '#111113', borderTopColor: C.gold, borderTopWidth: 1.5, height: 64, paddingBottom: 8 }, tabBarLabelStyle: { fontSize: 10.5, fontWeight: '700', letterSpacing: 0.3 } };
 const stackOpts = { headerStyle: { backgroundColor: C.card }, headerTintColor: C.txt, contentStyle: { backgroundColor: C.bg } };
 
 function AbasMotorista() {
@@ -46,7 +48,8 @@ function AbasMotorista() {
 }
 function AbasGestor() {
   return (
-    <Tab.Navigator screenOptions={tabOpts}>
+    <Tab.Navigator screenOptions={Platform.OS === 'web' ? { ...tabOpts, tabBarPosition: 'top' } : tabOpts} {...(Platform.OS === 'web' ? { tabBar: (p) => <BarraTopo {...p} /> } : {})}>
+      <Tab.Screen name="Painel" component={Painel} options={{ tabBarIcon: ic('📊'), title: 'Monitor' }} />
       <Tab.Screen name="Equipe" component={Equipe} options={{ tabBarIcon: ic('👥') }} />
       <Tab.Screen name="Mapa" component={Mapa} options={{ tabBarIcon: ic('📍'), title: 'Localização' }} />
       <Tab.Screen name="GTarefas" component={GTarefas} options={{ tabBarIcon: ic('📋'), title: 'Tarefas' }} />
@@ -83,7 +86,6 @@ function Raiz() {
   );
 }
 
-import { Platform } from 'react-native';
 if (Platform.OS === 'web' && typeof document !== 'undefined') document.title = 'Modaly — Gestão';
 
 export default function App() {
