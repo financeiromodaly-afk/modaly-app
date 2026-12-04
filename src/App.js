@@ -47,8 +47,10 @@ function AbasMotorista() {
   );
 }
 function AbasGestor() {
+  const q = Platform.OS === 'web' && typeof location !== 'undefined' ? new URLSearchParams(location.search) : null;
+  const inicial = q && (q.get('gestor') || q.get('motorista')) ? 'Equipe' : 'Painel';
   return (
-    <Tab.Navigator screenOptions={Platform.OS === 'web' ? { ...tabOpts, tabBarPosition: 'top' } : tabOpts} {...(Platform.OS === 'web' ? { tabBar: (p) => <BarraTopo {...p} /> } : {})}>
+    <Tab.Navigator initialRouteName={inicial} screenOptions={Platform.OS === 'web' ? { ...tabOpts, tabBarPosition: 'top' } : tabOpts} {...(Platform.OS === 'web' ? { tabBar: (p) => <BarraTopo {...p} /> } : {})}>
       <Tab.Screen name="Painel" component={Painel} options={{ tabBarIcon: ic('📊'), title: 'Monitor' }} />
       <Tab.Screen name="Equipe" component={Equipe} options={{ tabBarIcon: ic('👥') }} />
       <Tab.Screen name="Mapa" component={Mapa} options={{ tabBarIcon: ic('📍'), title: 'Localização' }} />

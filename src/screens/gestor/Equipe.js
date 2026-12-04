@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Alert, Linking, Modal, TouchableOpacity, Text } from 'react-native';
+import { View, Alert, Linking, Modal, TouchableOpacity, Text, Platform } from 'react-native';
 import { collection, onSnapshot, doc, setDoc, deleteDoc, updateDoc, arrayUnion, arrayRemove, serverTimestamp, query, where } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { auth, db } from '../../firebase';
@@ -26,6 +26,16 @@ export default function Equipe({ navigation }) {
   const [aba, setAba] = useState('motoristas');
   const [novo, setNovo] = useState(null);
   const [gEmail, setGEmail] = useState('');
+
+  // Vindo da página "Modaly — App de Ponto": abre o formulário já preenchido (a gestora confirma clicando).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof location === 'undefined') return;
+    const q = new URLSearchParams(location.search);
+    const g = q.get('gestor'), m = q.get('motorista');
+    if (g) { setAba('gestores'); setGEmail(g); }
+    if (m) { setAba('motoristas'); setNovo({ email: m, nome: q.get('nome') || '' }); }
+    if (g || m) window.history.replaceState(null, '', location.pathname);
+  }, []);
 
   useEffect(() => onSnapshot(collection(db, 'usuarios'), (s) => setUsers(s.docs.map((d) => ({ id: d.id, ...d.data() }))), () => {}), []);
   useEffect(() => onSnapshot(collection(db, 'convites'), (s) => setConvites(s.docs.map((d) => ({ id: d.id, ...d.data() }))), () => {}), []);
